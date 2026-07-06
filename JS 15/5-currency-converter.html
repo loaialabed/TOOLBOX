@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول العملات</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .converter {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        input, select {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        input {
+            flex: 1;
+            min-width: 150px;
+        }
+        select {
+            min-width: 120px;
+        }
+        .swap-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .swap-btn:hover {
+            transform: rotate(180deg);
+            background: #5a6fd8;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .rate-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .loading {
+            color: #667eea;
+            font-style: italic;
+        }
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💱 محول العملات</h1>
+        
+        <div class="converter">
+            <div class="input-group">
+                <input type="number" id="amount" placeholder="المبلغ" value="1" min="0" step="0.01">
+                <select id="fromCurrency">
+                    <option value="USD">دولار أمريكي (USD)</option>
+                    <option value="EUR">يورو (EUR)</option>
+                    <option value="GBP">جنيه إسترليني (GBP)</option>
+                    <option value="JPY">ين ياباني (JPY)</option>
+                    <option value="SAR">ريال سعودي (SAR)</option>
+                    <option value="AED">درهم إماراتي (AED)</option>
+                    <option value="EGP">جنيه مصري (EGP)</option>
+                    <option value="QAR">ريال قطري (QAR)</option>
+                    <option value="KWD">دينار كويتي (KWD)</option>
+                    <option value="BHD">دينار بحريني (BHD)</option>
+                </select>
+            </div>
+
+            <button class="swap-btn" onclick="swapCurrencies()">⇅</button>
+
+            <div class="input-group">
+                <input type="number" id="result" placeholder="النتيجة" readonly>
+                <select id="toCurrency">
+                    <option value="EUR">يورو (EUR)</option>
+                    <option value="USD">دولار أمريكي (USD)</option>
+                    <option value="GBP">جنيه إسترليني (GBP)</option>
+                    <option value="JPY">ين ياباني (JPY)</option>
+                    <option value="SAR">ريال سعودي (SAR)</option>
+                    <option value="AED">درهم إماراتي (AED)</option>
+                    <option value="EGP">جنيه مصري (EGP)</option>
+                    <option value="QAR">ريال قطري (QAR)</option>
+                    <option value="KWD">دينار كويتي (KWD)</option>
+                    <option value="BHD">دينار بحريني (BHD)</option>
+                </select>
+            </div>
+
+            <div class="result" id="resultDisplay">
+                <div id="conversionResult">1 USD = 0.85 EUR</div>
+                <div class="rate-info" id="rateInfo">سعر الصرف: 1 USD = 0.85 EUR</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // أسعار صرف تقريبية (في التطبيق الحقيقي ستأتي من API)
+        const exchangeRates = {
+            USD: {
+                EUR: 0.85, GBP: 0.73, JPY: 110.0, SAR: 3.75, AED: 3.67,
+                EGP: 15.7, QAR: 3.64, KWD: 0.30, BHD: 0.38, USD: 1.0
+            },
+            EUR: {
+                USD: 1.18, GBP: 0.86, JPY: 129.4, SAR: 4.42, AED: 4.32,
+                EGP: 18.5, QAR: 4.29, KWD: 0.35, BHD: 0.45, EUR: 1.0
+            },
+            GBP: {
+                USD: 1.37, EUR: 1.16, JPY: 150.7, SAR: 5.14, AED: 5.03,
+                EGP: 21.5, QAR: 4.99, KWD: 0.41, BHD: 0.52, GBP: 1.0
+            },
+            JPY: {
+                USD: 0.009, EUR: 0.0077, GBP: 0.0066, SAR: 0.034, AED: 0.033,
+                EGP: 0.143, QAR: 0.033, KWD: 0.0027, BHD: 0.0035, JPY: 1.0
+            },
+            SAR: {
+                USD: 0.267, EUR: 0.226, GBP: 0.194, JPY: 29.33, AED: 0.979,
+                EGP: 4.19, QAR: 0.971, KWD: 0.080, BHD: 0.101, SAR: 1.0
+            },
+            AED: {
+                USD: 0.272, EUR: 0.231, GBP: 0.199, JPY: 30.0, SAR: 1.021,
+                EGP: 4.28, QAR: 0.992, KWD: 0.082, BHD: 0.103, AED: 1.0
+            },
+            EGP: {
+                USD: 0.064, EUR: 0.054, GBP: 0.046, JPY: 7.0, SAR: 0.239,
+                AED: 0.234, QAR: 0.232, KWD: 0.019, BHD: 0.024, EGP: 1.0
+            },
+            QAR: {
+                USD: 0.275, EUR: 0.233, GBP: 0.200, JPY: 30.22, SAR: 1.030,
+                AED: 1.008, EGP: 4.31, KWD: 0.082, BHD: 0.104, QAR: 1.0
+            },
+            KWD: {
+                USD: 3.33, EUR: 2.86, GBP: 2.44, JPY: 366.7, SAR: 12.5,
+                AED: 12.23, EGP: 52.3, QAR: 12.13, BHD: 1.27, KWD: 1.0
+            },
+            BHD: {
+                USD: 2.63, EUR: 2.22, GBP: 1.92, JPY: 289.5, SAR: 9.90,
+                AED: 9.68, EGP: 41.3, QAR: 9.58, KWD: 0.79, BHD: 1.0
+            }
+        };
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const fromCurrency = document.getElementById('fromCurrency').value;
+            const toCurrency = document.getElementById('toCurrency').value;
+            
+            if (amount < 0) {
+                document.getElementById('amount').value = 0;
+                return;
+            }
+
+            const rate = exchangeRates[fromCurrency][toCurrency];
+            const result = amount * rate;
+            
+            document.getElementById('result').value = result.toFixed(2);
+            document.getElementById('conversionResult').textContent = 
+                `${amount} ${fromCurrency} = ${result.toFixed(2)} ${toCurrency}`;
+            document.getElementById('rateInfo').textContent = 
+                `سعر الصرف: 1 ${fromCurrency} = ${rate.toFixed(4)} ${toCurrency}`;
+        }
+
+        function swapCurrencies() {
+            const fromCurrency = document.getElementById('fromCurrency');
+            const toCurrency = document.getElementById('toCurrency');
+            const temp = fromCurrency.value;
+            fromCurrency.value = toCurrency.value;
+            toCurrency.value = temp;
+            convertCurrency();
+        }
+
+        // إضافة مستمعي الأحداث
+        document.getElementById('amount').addEventListener('input', convertCurrency);
+        document.getElementById('fromCurrency').addEventListener('change', convertCurrency);
+        document.getElementById('toCurrency').addEventListener('change', convertCurrency);
+
+        // تحويل أولي عند تحميل الصفحة
+        convertCurrency();
+    </script>
+</body>
+</html> 

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول الألوان</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .color-preview {
+            width: 100%;
+            height: 100px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        .converter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .color-input {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .color-input h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+            width: 80px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        input[type="color"] {
+            width: 60px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .hex-input {
+            width: 120px !important;
+        }
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .copy-btn:hover {
+            background: #5a6fd8;
+        }
+        .random-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+        }
+        .random-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .color-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .color-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .color-values {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .color-value {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 محول الألوان</h1>
+        
+        <div class="color-preview" id="colorPreview"></div>
+        
+        <div class="color-info">
+            <div class="color-name" id="colorName">أحمر</div>
+            <div class="color-values">
+                <div class="color-value">RGB: <span id="rgbValue">255, 0, 0</span></div>
+                <div class="color-value">HEX: <span id="hexValue">#FF0000</span></div>
+                <div class="color-value">HSL: <span id="hslValue">0°, 100%, 50%</span></div>
+            </div>
+        </div>
+
+        <div class="converter-section">
+            <div class="color-input">
+                <h3>RGB</h3>
+                <div class="input-group">
+                    <input type="number" id="redInput" min="0" max="255" value="255" oninput="updateFromRGB()">
+                    <input type="number" id="greenInput" min="0" max="255" value="0" oninput="updateFromRGB()">
+                    <input type="number" id="blueInput" min="0" max="255" value="0" oninput="updateFromRGB()">
+                </div>
+                <button class="copy-btn" onclick="copyRGB()">نسخ RGB</button>
+            </div>
+
+            <div class="color-input">
+                <h3>HEX</h3>
+                <div class="input-group">
+                    <input type="text" id="hexInput" class="hex-input" value="#FF0000" oninput="updateFromHex()">
+                    <input type="color" id="colorPicker" oninput="updateFromColorPicker()">
+                </div>
+                <button class="copy-btn" onclick="copyHex()">نسخ HEX</button>
+            </div>
+
+            <div class="color-input">
+                <h3>HSL</h3>
+                <div class="input-group">
+                    <input type="number" id="hueInput" min="0" max="360" value="0" oninput="updateFromHSL()">
+                    <input type="number" id="saturationInput" min="0" max="100" value="100" oninput="updateFromHSL()">
+                    <input type="number" id="lightnessInput" min="0" max="100" value="50" oninput="updateFromHSL()">
+                </div>
+                <button class="copy-btn" onclick="copyHSL()">نسخ HSL</button>
+            </div>
+        </div>
+
+        <button class="random-btn" onclick="generateRandomColor()">🎲 لون عشوائي</button>
+    </div>
+
+    <div class="notification" id="notification">تم النسخ!</div>
+
+    <script>
+        let currentColor = { r: 255, g: 0, b: 0 };
+
+        function updateColor() {
+            const { r, g, b } = currentColor;
+            const hex = rgbToHex(r, g, b);
+            const hsl = rgbToHsl(r, g, b);
+            
+            // تحديث المعاينة
+            document.getElementById('colorPreview').style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            
+            // تحديث القيم المعروضة
+            document.getElementById('rgbValue').textContent = `${r}, ${g}, ${b}`;
+            document.getElementById('hexValue').textContent = hex;
+            document.getElementById('hslValue').textContent = `${Math.round(hsl.h)}°, ${Math.round(hsl.s)}%, ${Math.round(hsl.l)}%`;
+            
+            // تحديث اسم اللون
+            document.getElementById('colorName').textContent = getColorName(r, g, b);
+        }
+
+        function updateFromRGB() {
+            const r = parseInt(document.getElementById('redInput').value) || 0;
+            const g = parseInt(document.getElementById('greenInput').value) || 0;
+            const b = parseInt(document.getElementById('blueInput').value) || 0;
+            
+            currentColor = { r, g, b };
+            updateAllInputs();
+        }
+
+        function updateFromHex() {
+            const hex = document.getElementById('hexInput').value;
+            if (hex.match(/^#[0-9A-Fa-f]{6}$/)) {
+                const rgb = hexToRgb(hex);
+                currentColor = rgb;
+                updateAllInputs();
+            }
+        }
+
+        function updateFromColorPicker() {
+            const color = document.getElementById('colorPicker').value;
+            const rgb = hexToRgb(color);
+            currentColor = rgb;
+            updateAllInputs();
+        }
+
+        function updateFromHSL() {
+            const h = parseInt(document.getElementById('hueInput').value) || 0;
+            const s = parseInt(document.getElementById('saturationInput').value) || 0;
+            const l = parseInt(document.getElementById('lightnessInput').value) || 0;
+            
+            const rgb = hslToRgb(h, s, l);
+            currentColor = rgb;
+            updateAllInputs();
+        }
+
+        function updateAllInputs() {
+            const { r, g, b } = currentColor;
+            const hex = rgbToHex(r, g, b);
+            const hsl = rgbToHsl(r, g, b);
+            
+            // تحديث مدخلات RGB
+            document.getElementById('redInput').value = r;
+            document.getElementById('greenInput').value = g;
+            document.getElementById('blueInput').value = b;
+            
+            // تحديث مدخل HEX
+            document.getElementById('hexInput').value = hex;
+            document.getElementById('colorPicker').value = hex;
+            
+            // تحديث مدخلات HSL
+            document.getElementById('hueInput').value = Math.round(hsl.h);
+            document.getElementById('saturationInput').value = Math.round(hsl.s);
+            document.getElementById('lightnessInput').value = Math.round(hsl.l);
+            
+            updateColor();
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(x => {
+                const hex = x.toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 0, g: 0, b: 0 };
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255;
+            g /= 255;
+            b /= 255;
+
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+
+            return { h: h * 360, s: s * 100, l: l * 100 };
+        }
+
+        function hslToRgb(h, s, l) {
+            h /= 360;
+            s /= 100;
+            l /= 100;
+
+            const hue2rgb = (p, q, t) => {
+                if (t < 0) t += 1;
+                if (t > 1) t -= 1;
+                if (t < 1/6) return p + (q - p) * 6 * t;
+                if (t < 1/2) return q;
+                if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                return p;
+            };
+
+            let r, g, b;
+
+            if (s === 0) {
+                r = g = b = l;
+            } else {
+                const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                const p = 2 * l - q;
+                r = hue2rgb(p, q, h + 1/3);
+                g = hue2rgb(p, q, h);
+                b = hue2rgb(p, q, h - 1/3);
+            }
+
+            return {
+                r: Math.round(r * 255),
+                g: Math.round(g * 255),
+                b: Math.round(b * 255)
+            };
+        }
+
+        function getColorName(r, g, b) {
+            const colors = [
+                { name: 'أحمر', r: 255, g: 0, b: 0 },
+                { name: 'أخضر', r: 0, g: 255, b: 0 },
+                { name: 'أزرق', r: 0, g: 0, b: 255 },
+                { name: 'أصفر', r: 255, g: 255, b: 0 },
+                { name: 'أرجواني', r: 255, g: 0, b: 255 },
+                { name: 'سماوي', r: 0, g: 255, b: 255 },
+                { name: 'برتقالي', r: 255, g: 165, b: 0 },
+                { name: 'وردي', r: 255, g: 192, b: 203 },
+                { name: 'رمادي', r: 128, g: 128, b: 128 },
+                { name: 'أسود', r: 0, g: 0, b: 0 },
+                { name: 'أبيض', r: 255, g: 255, b: 255 }
+            ];
+
+            let closest = colors[0];
+            let minDistance = Infinity;
+
+            colors.forEach(color => {
+                const distance = Math.sqrt(
+                    Math.pow(r - color.r, 2) + 
+                    Math.pow(g - color.g, 2) + 
+                    Math.pow(b - color.b, 2)
+                );
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closest = color;
+                }
+            });
+
+            return closest.name;
+        }
+
+        function generateRandomColor() {
+            currentColor = {
+                r: Math.floor(Math.random() * 256),
+                g: Math.floor(Math.random() * 256),
+                b: Math.floor(Math.random() * 256)
+            };
+            updateAllInputs();
+        }
+
+        function copyRGB() {
+            const text = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`;
+            copyToClipboard(text);
+        }
+
+        function copyHex() {
+            const text = rgbToHex(currentColor.r, currentColor.g, currentColor.b);
+            copyToClipboard(text);
+        }
+
+        function copyHSL() {
+            const hsl = rgbToHsl(currentColor.r, currentColor.g, currentColor.b);
+            const text = `hsl(${Math.round(hsl.h)}, ${Math.round(hsl.s)}%, ${Math.round(hsl.l)}%)`;
+            copyToClipboard(text);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification();
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification();
+            });
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // تهيئة اللون الأولي
+        updateAllInputs();
+    </script>
+</body>
+</html> 

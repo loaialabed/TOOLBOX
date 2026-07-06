@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق تدوين الملاحظات</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .add-note-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .input-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .note-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .add-btn {
+            background: #28a745;
+            color: white;
+        }
+        .clear-btn {
+            background: #6c757d;
+            color: white;
+        }
+        .search-btn {
+            background: #17a2b8;
+            color: white;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .search-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .note-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .note-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        .note-content {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+        .note-date {
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        .note-actions-card {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .edit-btn {
+            background: #ffc107;
+            color: #212529;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        .note-category {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .category-personal { background: #28a745; }
+        .category-work { background: #007bff; }
+        .category-ideas { background: #ffc107; color: #212529; }
+        .category-important { background: #dc3545; }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .empty-state h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 تطبيق تدوين الملاحظات</h1>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalNotes">0</div>
+                <div class="stat-label">إجمالي الملاحظات</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalWords">0</div>
+                <div class="stat-label">إجمالي الكلمات</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalChars">0</div>
+                <div class="stat-label">إجمالي الأحرف</div>
+            </div>
+        </div>
+
+        <div class="add-note-section">
+            <h3>إضافة ملاحظة جديدة</h3>
+            <div class="input-group">
+                <label for="noteTitle">العنوان:</label>
+                <input type="text" id="noteTitle" placeholder="أدخل عنوان الملاحظة...">
+            </div>
+            <div class="input-group">
+                <label for="noteContent">المحتوى:</label>
+                <textarea id="noteContent" placeholder="أدخل محتوى الملاحظة..."></textarea>
+            </div>
+            <div class="input-group">
+                <label for="noteCategory">الفئة:</label>
+                <select id="noteCategory" style="padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px;">
+                    <option value="personal">شخصية</option>
+                    <option value="work">عمل</option>
+                    <option value="ideas">أفكار</option>
+                    <option value="important">مهمة</option>
+                </select>
+            </div>
+            <div class="note-actions">
+                <button class="add-btn" onclick="addNote()">➕ إضافة ملاحظة</button>
+                <button class="clear-btn" onclick="clearForm()">🗑️ مسح النموذج</button>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <h3>🔍 البحث في الملاحظات</h3>
+            <input type="text" class="search-input" id="searchInput" placeholder="ابحث في الملاحظات...">
+            <button class="search-btn" onclick="searchNotes()">بحث</button>
+        </div>
+
+        <div id="notesContainer">
+            <div class="empty-state">
+                <h3>لا توجد ملاحظات</h3>
+                <p>ابدأ بإضافة ملاحظة جديدة!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>تعديل الملاحظة</h3>
+            <div class="input-group">
+                <label for="editTitle">العنوان:</label>
+                <input type="text" id="editTitle">
+            </div>
+            <div class="input-group">
+                <label for="editContent">المحتوى:</label>
+                <textarea id="editContent"></textarea>
+            </div>
+            <div class="input-group">
+                <label for="editCategory">الفئة:</label>
+                <select id="editCategory" style="padding: 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px;">
+                    <option value="personal">شخصية</option>
+                    <option value="work">عمل</option>
+                    <option value="ideas">أفكار</option>
+                    <option value="important">مهمة</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="clear-btn" onclick="closeModal()">إلغاء</button>
+                <button class="add-btn" onclick="saveEdit()">حفظ التغييرات</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">تم حفظ الملاحظة!</div>
+
+    <script>
+        let notes = JSON.parse(localStorage.getItem('notes')) || [];
+        let editingIndex = -1;
+
+        function addNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            const category = document.getElementById('noteCategory').value;
+
+            if (!title || !content) {
+                showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+
+            const note = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                category: category,
+                date: new Date().toISOString(),
+                wordCount: content.split(/\s+/).filter(word => word.length > 0).length,
+                charCount: content.length
+            };
+
+            notes.unshift(note);
+            saveNotes();
+            displayNotes();
+            clearForm();
+            showNotification('تم إضافة الملاحظة بنجاح!');
+        }
+
+        function editNote(index) {
+            editingIndex = index;
+            const note = notes[index];
+            
+            document.getElementById('editTitle').value = note.title;
+            document.getElementById('editContent').value = note.content;
+            document.getElementById('editCategory').value = note.category;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        function saveEdit() {
+            if (editingIndex === -1) return;
+
+            const title = document.getElementById('editTitle').value.trim();
+            const content = document.getElementById('editContent').value.trim();
+            const category = document.getElementById('editCategory').value;
+
+            if (!title || !content) {
+                showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+
+            notes[editingIndex] = {
+                ...notes[editingIndex],
+                title: title,
+                content: content,
+                category: category,
+                wordCount: content.split(/\s+/).filter(word => word.length > 0).length,
+                charCount: content.length
+            };
+
+            saveNotes();
+            displayNotes();
+            closeModal();
+            showNotification('تم تحديث الملاحظة بنجاح!');
+        }
+
+        function deleteNote(index) {
+            if (confirm('هل أنت متأكد من حذف هذه الملاحظة؟')) {
+                notes.splice(index, 1);
+                saveNotes();
+                displayNotes();
+                showNotification('تم حذف الملاحظة بنجاح!');
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            document.getElementById('noteCategory').value = 'personal';
+        }
+
+        function searchNotes() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredNotes = notes.filter(note => 
+                note.title.toLowerCase().includes(searchTerm) ||
+                note.content.toLowerCase().includes(searchTerm)
+            );
+            displayNotes(filteredNotes);
+        }
+
+        function displayNotes(notesToDisplay = notes) {
+            const container = document.getElementById('notesContainer');
+            
+            if (notesToDisplay.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>لا توجد ملاحظات</h3>
+                        <p>ابدأ بإضافة ملاحظة جديدة!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="notes-grid">
+                    ${notesToDisplay.map((note, index) => `
+                        <div class="note-card">
+                            <div class="note-category category-${note.category}">
+                                ${getCategoryName(note.category)}
+                            </div>
+                            <div class="note-title">${escapeHtml(note.title)}</div>
+                            <div class="note-content">${escapeHtml(note.content.substring(0, 150))}${note.content.length > 150 ? '...' : ''}</div>
+                            <div class="note-date">${formatDate(note.date)}</div>
+                            <div class="note-actions-card">
+                                <button class="edit-btn" onclick="editNote(${index})">✏️ تعديل</button>
+                                <button class="delete-btn" onclick="deleteNote(${index})">🗑️ حذف</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                personal: 'شخصية',
+                work: 'عمل',
+                ideas: 'أفكار',
+                important: 'مهمة'
+            };
+            return names[category] || category;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').style.display = 'none';
+            editingIndex = -1;
+        }
+
+        function saveNotes() {
+            localStorage.setItem('notes', JSON.stringify(notes));
+            updateStats();
+        }
+
+        function updateStats() {
+            const totalNotes = notes.length;
+            const totalWords = notes.reduce((sum, note) => sum + note.wordCount, 0);
+            const totalChars = notes.reduce((sum, note) => sum + note.charCount, 0);
+
+            document.getElementById('totalNotes').textContent = totalNotes;
+            document.getElementById('totalWords').textContent = totalWords;
+            document.getElementById('totalChars').textContent = totalChars;
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = type === 'error' ? '#dc3545' : '#28a745';
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // دعم Enter لإضافة ملاحظة
+        document.getElementById('noteTitle').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && event.ctrlKey) {
+                addNote();
+            }
+        });
+
+        document.getElementById('noteContent').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && event.ctrlKey) {
+                addNote();
+            }
+        });
+
+        // دعم Enter للبحث
+        document.getElementById('searchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchNotes();
+            }
+        });
+
+        // إغلاق Modal عند النقر خارجه
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('editModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // تحميل الملاحظات وعرضها عند فتح الصفحة
+        displayNotes();
+        updateStats();
+    </script>
+</body>
+</html> 

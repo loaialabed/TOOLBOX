@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الآلة الحاسبة</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .calculator {
+            background: #2c3e50;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 350px;
+            width: 100%;
+        }
+        .display {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            text-align: right;
+            font-size: 2rem;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            word-wrap: break-word;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        .number {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        .operator {
+            background: #e74c3c;
+            color: white;
+        }
+        .equals {
+            background: #27ae60;
+            color: white;
+        }
+        .clear {
+            background: #f39c12;
+            color: white;
+        }
+        .zero {
+            grid-column: span 2;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>🧮 الآلة الحاسبة</h1>
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="operator" onclick="deleteLast()">⌫</button>
+            <button class="operator" onclick="appendOperator('%')">%</button>
+            <button class="operator" onclick="appendOperator('/')">÷</button>
+            
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+            
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+            
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            
+            <button class="number zero" onclick="appendNumber('0')">0</button>
+            <button class="number" onclick="appendNumber('.')">.</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let displayValue = '0';
+        let previousValue = null;
+        let operation = null;
+        let waitingForSecondOperand = false;
+
+        function updateDisplay() {
+            document.getElementById('display').textContent = displayValue;
+        }
+
+        function appendNumber(number) {
+            if (waitingForSecondOperand) {
+                displayValue = number;
+                waitingForSecondOperand = false;
+            } else {
+                displayValue = displayValue === '0' ? number : displayValue + number;
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(operator) {
+            const inputValue = parseFloat(displayValue);
+
+            if (previousValue === null && !isNaN(inputValue)) {
+                previousValue = inputValue;
+            } else if (operation) {
+                const result = calculate();
+                displayValue = String(result);
+                previousValue = result;
+            }
+
+            waitingForSecondOperand = true;
+            operation = operator;
+            updateDisplay();
+        }
+
+        function calculate() {
+            const inputValue = parseFloat(displayValue);
+
+            if (previousValue === null || isNaN(inputValue)) {
+                return;
+            }
+
+            let result;
+            switch (operation) {
+                case '+':
+                    result = previousValue + inputValue;
+                    break;
+                case '-':
+                    result = previousValue - inputValue;
+                    break;
+                case '*':
+                    result = previousValue * inputValue;
+                    break;
+                case '/':
+                    result = previousValue / inputValue;
+                    break;
+                case '%':
+                    result = previousValue % inputValue;
+                    break;
+                default:
+                    return;
+            }
+
+            displayValue = String(result);
+            operation = null;
+            previousValue = null;
+            updateDisplay();
+            return result;
+        }
+
+        function clearDisplay() {
+            displayValue = '0';
+            previousValue = null;
+            operation = null;
+            waitingForSecondOperand = false;
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (displayValue.length === 1) {
+                displayValue = '0';
+            } else {
+                displayValue = displayValue.slice(0, -1);
+            }
+            updateDisplay();
+        }
+
+        // إضافة دعم لوحة المفاتيح
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+            
+            if (key >= '0' && key <= '9' || key === '.') {
+                appendNumber(key);
+            } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                appendOperator(key);
+            } else if (key === 'Enter' || key === '=') {
+                calculate();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            }
+        });
+    </script>
+</body>
+</html> 

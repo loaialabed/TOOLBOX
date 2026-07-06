@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feane</title>
+  <link rel="stylesheet" href="stayle.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">Feane</div>
+
+      <nav>
+        <ul id="nav-list">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#book">Book Table</a></li>
+        </ul>
+
+        <div class="header-icons">
+          <button id="search-toggle" aria-label="Toggle Search">&#128269;</button>
+          <button aria-label="User Profile">&#128722;</button>
+        </div>
+
+        <div class="search-input" id="search-box">
+          <input type="text" id="search-field" placeholder="Search menu..." />
+        </div>
+
+        <div class="hamburger" id="hamburger" aria-label="Toggle Menu" role="button" tabindex="0">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home" tabindex="-1">
+    <div class="container hero-content">
+      <h1>Fast Food Restaurant</h1>
+      <p>Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam quisquam esse error unde.</p>
+      <a href="#menu">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Offer Section -->
+  <section id="offer">
+    <div class="offer-box">
+      <img src="https://themewagon.github.io/feane/images/o1.jpg" alt="Burger Offer" />
+      <div class="offer-content">
+        <div class="discount">20% Off</div>
+        <p>Delicious Burger for Family</p>
+        <a href="#menu">Order Now</a>
+      </div>
+    </div>
+    <div class="offer-box">
+      <img src="https://themewagon.github.io/feane/images/o2.jpg" alt="Pizza Offer" />
+      <div class="offer-content">
+        <div class="discount">20% Off</div>
+        <p>Delicious Pizza for Family</p>
+        <a href="#menu">Order Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" style="padding: 80px 0; background-color: #f8f8f8;">
+    <div class="container" style="display:flex; align-items:center; gap: 40px; flex-wrap:wrap;">
+      <img src="https://themewagon.github.io/feane/images/about-img.png" alt="About" style="max-width:500px; width:100%; border-radius: 15px;" />
+      <div style="flex:1;">
+        <h2 style="font-size:36px; margin-bottom:20px;">We Are Feane</h2>
+        <p style="margin-bottom:20px;">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form...</p>
+        <a href="#" style="background:#ffbe33; padding:12px 30px; border-radius:30px; color:#000; font-weight:bold;">Read More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section (Tabbed) -->
+  <section id="menu">
+    <div class="container">
+      <h2>Our Menu</h2>
+      <div id="menu-tabs">
+        <button onclick="filterMenu('all')" class="menu-tab active">All</button>
+        <button onclick="filterMenu('burger')" class="menu-tab">Burger</button>
+        <button onclick="filterMenu('pizza')" class="menu-tab">Pizza</button>
+        <button onclick="filterMenu('pasta')" class="menu-tab">Pasta</button>
+      </div>
+
+      <div id="menu-items">
+        <!-- Burger Items -->
+        <div class="menu-item burger">
+          <img src="https://themewagon.github.io/feane/images/f2.png" alt="Classic Burger" />
+          <h3>Classic Burger</h3>
+          <p>Delicious grilled beef burger.</p>
+          <strong>$15</strong>
+        </div>
+        <div class="menu-item burger">
+          <img src="https://themewagon.github.io/feane/images/f2.png" alt="Cheese Burger" />
+          <h3>Cheese Burger</h3>
+          <p>With melted cheddar cheese.</p>
+          <strong>$17</strong>
+        </div>
+
+        <!-- Pizza Items -->
+        <div class="menu-item pizza">
+          <img src="https://themewagon.github.io/feane/images/f1.png" alt="Margherita" />
+          <h3>Margherita</h3>
+          <p>Tomato, mozzarella & basil.</p>
+          <strong>$20</strong>
+        </div>
+        <div class="menu-item pizza">
+          <img src="https://themewagon.github.io/feane/images/f1.png" alt="Pepperoni" />
+          <h3>Pepperoni</h3>
+          <p>Loaded with pepperoni slices.</p>
+          <strong>$22</strong>
+        </div>
+
+        <!-- Pasta Items -->
+        <div class="menu-item pasta">
+          <img src="https://themewagon.github.io/feane/images/f3.png" alt="Spaghetti Bolognese" />
+          <h3>Spaghetti Bolognese</h3>
+          <p>With rich meat sauce.</p>
+          <strong>$18</strong>
+        </div>
+        <div class="menu-item pasta">
+          <img src="https://themewagon.github.io/feane/images/f3.png" alt="Fettuccine Alfredo" />
+          <h3>Fettuccine Alfredo</h3>
+          <p>Creamy white sauce pasta.</p>
+          <strong>$19</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Table Section -->
+  <section id="book">
+    <div class="container">
+      <h2>Book Table</h2>
+      <form id="booking-form">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="tel" name="phone" placeholder="Phone Number" required />
+        <input type="date" name="date" required />
+        <button type="submit">Book Now</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials">
+    <div class="container">
+      <h2>Testimonials</h2>
+      <div class="testimonial-list">
+        <div class="testimonial">
+          <p>"Great food and service! Highly recommend."</p>
+          <img src="1.jpeg" alt="Client 1" />
+          <h4>John Doe</h4>
+        </div>
+        <div class="testimonial">
+          <p>"Delicious menu and fast delivery."</p>
+          <img src="i.webp" alt="Client 2" />
+          <h4>Jane Smith</h4>
+        </div>
+        <div class="testimonial">
+          <p>"Amazing atmosphere and tasty food."</p>
+          <img src="45.jpg" alt="Client 3" />
+          <h4>Mike Johnson</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div>
+        <h3>Contact Us</h3>
+        <p><strong>Location:</strong> Location</p>
+        <p><strong>Call:</strong> +01 1234567890</p>
+        <p><strong>Email:</strong> demo@gmail.com</p>
+      </div>
+      <div>
+        <h3>Feane</h3>
+        <p>Necessary, making this the first true generator on the Internet.</p>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <p>Everyday</p>
+        <p>10.00 Am - 10.00 Pm</p>
+      </div>
+    </div>
+    <p>&copy; 2025 All Rights Reserved. Designed by Themewagon</p>
+  </footer>
+
+  <script>
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navList = document.getElementById('nav-list');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navList.classList.toggle('show');
+    });
+
+    // Tabs filter
+    function filterMenu(category) {
+      const items = document.querySelectorAll('.menu-item');
+      const tabs = document.querySelectorAll('.menu-tab');
+
+      items.forEach(item => {
+        item.style.display = (category === 'all' || item.classList.contains(category)) ? 'block' : 'none';
+      });
+
+      tabs.forEach(tab => tab.classList.remove('active'));
+      document.querySelector(menu-tab[onclick*="${category}"]).classList.add('active');
+    }
+    filterMenu('all');
+
+    // Search toggle
+    const searchToggle = document.getElementById('search-toggle');
+    const searchBox = document.getElementById('search-box');
+    const searchField = document.getElementById('search-field');
+
+    searchToggle.addEventListener('click', () => {
+      if (searchBox.style.display === 'block') {
+        searchBox.style.display = 'none';
+        searchField.value = '';
+        filterMenu('all');
+      } else {
+        searchBox.style.display = 'block';
+        searchField.focus();
+      }
+    });
+
+    // Search filter menu items by name and description
+    searchField.addEventListener('input', () => {
+      const query = searchField.value.toLowerCase();
+      const items = document.querySelectorAll('.menu-item');
+      items.forEach(item => {
+        const title = item.querySelector('h3').textContent.toLowerCase();
+        const desc = item.querySelector('p').textContent.toLowerCase();
+        if (title.includes(query) || desc.includes(query)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

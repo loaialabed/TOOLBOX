@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الاختبار</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .question-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: right;
+        }
+        .question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .options {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: right;
+            font-size: 1rem;
+        }
+        .option:hover {
+            border-color: #667eea;
+            background: #e8f4fd;
+            transform: translateX(-5px);
+        }
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .option.disabled {
+            pointer-events: none;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        .next-btn {
+            background: #28a745;
+            color: white;
+        }
+        .restart-btn {
+            background: #6c757d;
+            color: white;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .result-screen {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        .feedback {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .timer {
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .category-selector {
+            margin: 20px 0;
+        }
+        .category-btn {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 تطبيق الاختبار</h1>
+        
+        <div id="startScreen">
+            <h2>اختر فئة الاختبار</h2>
+            <div class="category-selector">
+                <button class="category-btn active" onclick="selectCategory('general')">معلومات عامة</button>
+                <button class="category-btn" onclick="selectCategory('science')">علوم</button>
+                <button class="category-btn" onclick="selectCategory('history')">تاريخ</button>
+                <button class="category-btn" onclick="selectCategory('geography')">جغرافيا</button>
+            </div>
+            <button class="next-btn" onclick="startQuiz()">ابدأ الاختبار</button>
+        </div>
+
+        <div id="quizScreen" style="display: none;">
+            <div class="quiz-info">
+                <div class="info-item">السؤال: <span id="questionNumber">1</span>/10</div>
+                <div class="info-item">النقاط: <span id="score">0</span></div>
+                <div class="timer" id="timer">30</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div id="feedback" class="feedback" style="display: none;"></div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">السؤال التالي</button>
+        </div>
+
+        <div id="resultScreen" style="display: none;">
+            <div class="result-screen">
+                <h2>🎉 انتهى الاختبار!</h2>
+                <div class="score-display">
+                    النتيجة: <span id="finalScore">0</span>/10
+                </div>
+                <div id="resultMessage"></div>
+                <div id="correctAnswers"></div>
+                <button class="restart-btn" onclick="restartQuiz()">اختبار جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let timer = null;
+        let timeLeft = 30;
+        let selectedCategory = 'general';
+
+        const questions = {
+            general: [
+                {
+                    question: "ما هي عاصمة مصر؟",
+                    options: ["القاهرة", "الإسكندرية", "الأقصر", "أسوان"],
+                    correct: 0
+                },
+                {
+                    question: "كم عدد أيام السنة الكبيسة؟",
+                    options: ["365", "366", "364", "367"],
+                    correct: 1
+                },
+                {
+                    question: "ما هو أكبر محيط في العالم؟",
+                    options: ["الأطلسي", "الهندي", "الهادئ", "المتجمد الشمالي"],
+                    correct: 2
+                },
+                {
+                    question: "من هو مخترع الهاتف؟",
+                    options: ["توماس إديسون", "ألكسندر جراهام بيل", "نيكولا تسلا", "ألبرت أينشتاين"],
+                    correct: 1
+                },
+                {
+                    question: "ما هو العنصر الكيميائي الأكثر وفرة في القشرة الأرضية؟",
+                    options: ["الحديد", "الأكسجين", "السيليكون", "الألمنيوم"],
+                    correct: 1
+                },
+                {
+                    question: "كم عدد العظام في جسم الإنسان البالغ؟",
+                    options: ["206", "186", "226", "196"],
+                    correct: 0
+                },
+                {
+                    question: "ما هي أطول سلسلة جبال في العالم؟",
+                    options: ["الهيمالايا", "الأنديز", "الروكي", "الألب"],
+                    correct: 1
+                },
+                {
+                    question: "من هو مؤلف رواية 'ألف ليلة وليلة'؟",
+                    options: ["مؤلف مجهول", "أحمد شوقي", "طه حسين", "نجيب محفوظ"],
+                    correct: 0
+                },
+                {
+                    question: "ما هو أسرع حيوان بري في العالم؟",
+                    options: ["الفهد", "الأسد", "النمر", "الغزال"],
+                    correct: 0
+                },
+                {
+                    question: "كم عدد الكواكب في المجموعة الشمسية؟",
+                    options: ["7", "8", "9", "10"],
+                    correct: 1
+                }
+            ],
+            science: [
+                {
+                    question: "ما هو العنصر الكيميائي الذي يرمز له بـ 'H'؟",
+                    options: ["الهيليوم", "الهيدروجين", "الليثيوم", "البورون"],
+                    correct: 1
+                },
+                {
+                    question: "ما هي أصغر وحدة في الكائن الحي؟",
+                    options: ["الذرة", "الجزيء", "الخلية", "النسيج"],
+                    correct: 2
+                },
+                {
+                    question: "ما هو الغاز الذي تنتجه النباتات أثناء عملية البناء الضوئي؟",
+                    options: ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيدروجين"],
+                    correct: 1
+                },
+                {
+                    question: "ما هي درجة غليان الماء؟",
+                    options: ["90°C", "100°C", "110°C", "120°C"],
+                    correct: 1
+                },
+                {
+                    question: "ما هو الكوكب الأقرب إلى الشمس؟",
+                    options: ["الزهرة", "عطارد", "الأرض", "المريخ"],
+                    correct: 1
+                }
+            ],
+            history: [
+                {
+                    question: "في أي عام بدأت الحرب العالمية الأولى؟",
+                    options: ["1914", "1915", "1916", "1917"],
+                    correct: 0
+                },
+                {
+                    question: "من هو أول خليفة في الإسلام؟",
+                    options: ["عمر بن الخطاب", "عثمان بن عفان", "أبو بكر الصديق", "علي بن أبي طالب"],
+                    correct: 2
+                },
+                {
+                    question: "في أي عام تم اكتشاف أمريكا؟",
+                    options: ["1492", "1493", "1494", "1495"],
+                    correct: 0
+                },
+                {
+                    question: "من هو مؤسس الدولة العباسية؟",
+                    options: ["أبو العباس السفاح", "أبو جعفر المنصور", "هارون الرشيد", "المأمون"],
+                    correct: 0
+                },
+                {
+                    question: "في أي عام انتهت الحرب العالمية الثانية؟",
+                    options: ["1943", "1944", "1945", "1946"],
+                    correct: 2
+                }
+            ],
+            geography: [
+                {
+                    question: "ما هي أكبر قارة في العالم؟",
+                    options: ["أفريقيا", "آسيا", "أمريكا الشمالية", "أوروبا"],
+                    correct: 1
+                },
+                {
+                    question: "ما هي أطول نهر في العالم؟",
+                    options: ["النيل", "الأمازون", "المسيسيبي", "اليانغتسي"],
+                    correct: 0
+                },
+                {
+                    question: "ما هي عاصمة اليابان؟",
+                    options: ["طوكيو", "كيوتو", "أوساكا", "ناغويا"],
+                    correct: 0
+                },
+                {
+                    question: "ما هو أكبر محيط في العالم؟",
+                    options: ["الأطلسي", "الهندي", "الهادئ", "المتجمد الشمالي"],
+                    correct: 2
+                },
+                {
+                    question: "ما هي أكبر صحراء في العالم؟",
+                    options: ["الصحراء الكبرى", "صحراء جوبي", "صحراء كالاهاري", "صحراء الربع الخالي"],
+                    correct: 0
+                }
+            ]
+        };
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function startQuiz() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const questionData = questions[selectedCategory][currentQuestion];
+            document.getElementById('questionText').textContent = questionData.question;
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateProgress();
+        }
+
+        function selectAnswer(answerIndex) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = answerIndex;
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, index) => {
+                option.classList.add('disabled');
+                if (index === answerIndex) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            const correctAnswer = questions[selectedCategory][currentQuestion].correct;
+            const feedback = document.getElementById('feedback');
+            
+            if (answerIndex === correctAnswer) {
+                score++;
+                feedback.textContent = '✅ إجابة صحيحة!';
+                feedback.className = 'feedback correct';
+                options[correctAnswer].classList.add('correct');
+            } else {
+                feedback.textContent = '❌ إجابة خاطئة!';
+                feedback.className = 'feedback incorrect';
+                options[answerIndex].classList.add('incorrect');
+                options[correctAnswer].classList.add('correct');
+            }
+            
+            feedback.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('score').textContent = score;
+            
+            clearInterval(timer);
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            selectedAnswer = null;
+            
+            if (currentQuestion >= questions[selectedCategory].length) {
+                endQuiz();
+            } else {
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('nextBtn').style.display = 'none';
+                loadQuestion();
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            timeLeft = 30;
+            document.getElementById('timer').textContent = timeLeft;
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    if (selectedAnswer === null) {
+                        selectAnswer(-1); // إجابة خاطئة
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / questions[selectedCategory].length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function endQuiz() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = score;
+            
+            const percentage = (score / questions[selectedCategory].length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = '🎉 ممتاز! أداء رائع!';
+            } else if (percentage >= 70) {
+                message = '👍 جيد جداً!';
+            } else if (percentage >= 50) {
+                message = '😊 جيد!';
+            } else {
+                message = '📚 حاول مرة أخرى!';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('score').textContent = '0';
+        }
+
+        // دعم لوحة المفاتيح
+        document.addEventListener('keydown', (event) => {
+            if (event.key >= '1' && event.key <= '4' && selectedAnswer === null) {
+                selectAnswer(parseInt(event.key) - 1);
+            } else if (event.key === 'Enter' && document.getElementById('nextBtn').style.display !== 'none') {
+                nextQuestion();
+            }
+        });
+    </script>
+</body>
+</html> 

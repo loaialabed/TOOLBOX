@@ -1,0 +1,1987 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقع تعلم البرمجة</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>منصة تعلم البرمجة</h1>
+    <input type="text" id="search" placeholder="ابحث عن أمر..." onkeyup="searchCommands()" />
+  </header>
+  <nav>
+    <button onclick="showSection('html')">HTML</button>
+    <button onclick="showSection('css')">CSS</button>
+    <button onclick="showSection('js')">JS</button>
+    <button onclick="window.location.href='projects.html'">المشاريع</button>
+  </nav>
+  <main id="content">
+    <section id="html" class="code-section">
+        <div class="card">
+          <h3>HTML أمر 1</h3>
+          <p>تغير الخطوط </p>
+          <textarea readonly>&lt;-- 
+            <h1>
+            <h2>
+            <h3>
+            <h4>
+            <h5>
+            <h6>
+
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 2</h3>
+          <p>كتابت خط فارغ عبارة عن سطر</p>
+          <textarea readonly>&lt;-- <hr> --&gt;</textarea>
+           
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 3</h3>
+          <p>كتابت سطر فاصل</p>
+          <textarea readonly>&lt;-- <br> --&gt;</textarea>
+           
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 4</h3>
+          <p>التحكم بمكان الكلمة </p>
+          <textarea readonly>&lt;-- <h2 align="center">مرحبا</h2>--&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 5</h3>
+          <p>نص يعرض كفقرة</p>
+          <textarea readonly>&lt;-- <p> --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 6</h3>
+          <p>تنسيق الكلمات فوق تحت يمين يسار</p>
+          <textarea readonly>&lt;-- <per> --&gt;</textarea>
+            
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 7</h3>
+          <p>كتابت تعليق او ملاحضة</p>
+          <textarea readonly>&lt;-- >!-- --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 8</h3>
+          <p>تنسيق الخطوط</p>
+          <textarea readonly>&lt;--
+            <b>مرحبا</b>
+            <br>
+            <small>صباح الخير</small>
+            <br>
+          <em>نعسان</em>
+           <br>
+            <mark>بدي نام</mark>
+            <br>
+           <u>تعال</u>
+            <br>
+           <s>جوال</s>
+           <br>
+           <sup>بيت</sup>
+           
+          
+          
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 9</h3>
+          <p>اضافت الصور</p>
+          <textarea readonly>&lt;--
+             <img>
+             <br>
+             علامة الصور لااضافت صور
+             <br>
+             <src>
+             <br>
+            عنوان الصور
+            <br>
+            <alt>
+            <br>
+            وصف محتوى الصورة ان لم تضهر مثال الشعار المنتج 
+            <br>
+            <title>
+              <br>
+              تعريف الصورة وصفها يضهر عند ضغط على الصورة
+             --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 10</h3>
+          <p>البيانات form</p>
+          <textarea readonly>&lt;--
+            <form>
+            <br>
+هيكل البناء لينشاء خانات مثل كلمة السر الرقم الايميل
+            <br>
+            <fieldset>
+           <br>
+          تخطيط حواف بمربع بكل الاطراف
+          <br>
+          <legend>سجل دخول<h4>
+          <br>
+          العنوان
+          <br>
+          <div>
+         <br>
+         لتنضيم الخانات
+         <br>
+         <input type="email" placeholder="الايميل">
+         <br>
+         <placeholder>
+          <br>
+          اضافت عنوان داخل الخانة لتوصف ماهي
+          <br>
+          <input type="submit" value="سجل دخول">
+          br
+          {value}لتغير نص داخل الخانة
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>مثال للبيانات</h3>
+          <p>شرح الأمر 11 باللغة العربية.</p>
+          <textarea readonly>&lt;-- 
+            
+               <form>
+      <fieldset>
+<legend><h4>اضف حسابك</h4></legend>
+
+        <div>
+<input   type="email" placeholder="الاميل" required>
+</div>
+
+  <div>
+<input  type= "password" placeholder="كلمة السر" required>
+</div>
+ 
+  <div>
+<input type="button" value="سجل دخول">
+</div>
+
+      </fieldset>
+
+
+
+    </form>
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 12</h3>
+          <p>هيكل بناء الجدول</p>
+          <textarea readonly>&lt;-- 
+            <tbody>محتويات الجدول</tbody>
+            <thead>محتوى القائمة اول الجدول فوق</thead>
+            <tfoot>محتوى نهاية الجدول السطر الاخير</tfoot>
+            <tr>اضافت سطر او قسم</tr>
+            <td>اضافت خانة جديدة داخل سطر</td>
+            <th>لتوضيح خط الكلمة</th>
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 13</h3>
+          <p>مثال الجدول</p>
+          <textarea readonly>&lt;--
+            
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coen syr</title>
+</head>
+<body>
+    <table border="2">
+        <caption>jadoal</caption>
+        <thead>
+<tr>
+<th>name</th>
+<th>aga</th>
+<th>salary</th>
+
+</tr>
+        </thead>
+        <tbody>
+            <tr>
+ <td>ahmad</td>
+ <td>15</td>
+ <td>2500</td>
+ 
+            </tr>
+            <tr>
+<td>ali</td>
+<td>12</td>
+<td rowspan="2">2500</td>
+            </tr>
+            <tr>
+
+                <td>loay</td>
+                <td>7</td>
+                
+            
+            </tr>
+            <tr>
+                      <td>total</td>
+        <td colspan="2">5000</td>
+          
+            </tr>
+            
+            
+        </tbody>
+<tfoot>
+    <tr>
+       
+        <td align="center" colspan="3">xsto3</td>
+    </tr>
+</tfoot>
+
+
+
+
+
+
+
+
+    </table>
+    
+</body>
+</html>
+
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 14</h3>
+          <p>القوائم Lists</p>
+          <textarea readonly>&lt;-- 
+            <ul>
+            <li>لؤي</li>
+            <li>بسام</li>
+            <li>مصطفى</li>
+
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 15</h3>
+          <p>قوائم مرتبة</p>
+          <textarea readonly>&lt;--
+            <ol type="1">
+            <li>html</li>
+            <li>css</li>
+            <li>javascript</li>
+            <ol type="A">
+            <li>html</li>
+            <li>css</li>
+            <li>javascript</li>
+            <ol type="a">
+            <li>html</li>
+            <li>css</li>
+            <li>javascript</li>
+            <ol type="I">
+            <li>html</li>
+            <li>css</li>
+            <li>javascript</li>
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 16 </h3>
+          <p>انواع الازرار</p>
+          <textarea readonly>&lt;-- 
+            <button>
+               زر عادي 
+              <submi>
+              ارسال البيانات
+                <reset>    
+          ارسال البيانات بشكل مخفي كخصوصية
+            
+            
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 17</h3>
+          <p>يستخدم لتنضيم الكود</p>
+          <textarea readonly>&lt;-- div --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 18</h3>
+          <p>قائمة تنقل</p>
+          <textarea readonly>&lt;-- <nav> --&gt;</textarea>
+            
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 19</h3>
+          <p>لتشغيل الفيديو</p>
+          <textarea readonly>&lt;-- 
+            
+           <video>  وسم لعرض فيديو على صفحة HTML.
+            <br>             
+          <controls> يظهر أزرار التحكم بالفيديو (تشغيل/إيقاف/الصوت...).
+            <br>	          
+          <width="400"> عرض الفيديو بـ 400 بكسل. ممكن تغير الرقم.
+            <br>
+          	        
+            <loop>	       يجعل الفيديو يُعاد تلقائيًا بعد نهايته.
+                      
+          <muted>	   يجعل الفيديو صامت عند التشغيل.
+                         
+          <autoplay>	يبدأ تشغيل الفيديو تلقائيًا عند تحميل الصفحة (مع كتم الصوت غالبًا حتى يعمل).
+                        
+         <source>  يحدد ملف الفيديو الذي سيتم تشغيله داخل وسم 
+                    	  
+        <src="...">	 مصدر ملف الفيديو (اسم الملف أو الرابط).
+                       
+        <type="video/mp4">	      نوع ملف الفيديو (مثلاً MP4). ضروري لبعض المتصفحات.
+            
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 20</h3>
+          <p>تشغيل الصوت</p>
+          <textarea readonly>&lt;--
+           <audio>     خصائص وسم
+            <br> 
+            <controls>  لعرض أزرار التحكم (تشغيل، إيقاف، صوت...)	
+           <br>  
+           <autoplay>	تشغيل الصوت تلقائيًا عند تحميل الصفحة
+           <br>
+           <loop>	إعادة تشغيل الصوت تلقائيًا بعد الانتهاء	
+           <br>
+           <muted>   كتم الصوت عند التشغيل
+           <br>
+
+          <src>	  تحديد رابط أو مسار ملف الصوت (يمكن وضعه داخل )
+          <br>
+  
+          <type> <source> تحديد رابط او مسار ملف الصوت يمكن وضعه داخل 
+          <br>	
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 21</h3>
+          <p>هيكل بناء الرابط</p>
+          <textarea readonly>&lt;-- 
+            
+      <a href=""></a>  هيكل الرابط الأساسي
+      <br>          
+	<a href="#id"> +   للرابط الداخلي نفس الصفحة 
+    <section id="">
+    <br>
+
+	مثال على رابط داخلي	
+  <a href="#sto">, ثم section تحتوي على عنوان وفقرة
+    <br>
+	<a href="https://...">	Google رابط خارجي لموقع مثل 
+            
+            
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 22</h3>
+          <p>شرح الأمر 22 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 22 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 23</h3>
+          <p>شرح الأمر 23 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 23 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 24</h3>
+          <p>شرح الأمر 24 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 24 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 25</h3>
+          <p>شرح الأمر 25 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 25 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 26</h3>
+          <p>شرح الأمر 26 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 26 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 27</h3>
+          <p>شرح الأمر 27 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 27 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 28</h3>
+          <p>شرح الأمر 28 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 28 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 29</h3>
+          <p>شرح الأمر 29 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 29 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 30</h3>
+          <p>شرح الأمر 30 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 30 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 31</h3>
+          <p>شرح الأمر 31 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 31 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 32</h3>
+          <p>شرح الأمر 32 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 32 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 33</h3>
+          <p>شرح الأمر 33 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 33 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 34</h3>
+          <p>شرح الأمر 34 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 34 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 35</h3>
+          <p>شرح الأمر 35 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 35 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 36</h3>
+          <p>شرح الأمر 36 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 36 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 37</h3>
+          <p>شرح الأمر 37 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 37 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 38</h3>
+          <p>شرح الأمر 38 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 38 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 39</h3>
+          <p>شرح الأمر 39 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 39 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 40</h3>
+          <p>شرح الأمر 40 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 40 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 41</h3>
+          <p>شرح الأمر 41 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 41 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 42</h3>
+          <p>شرح الأمر 42 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 42 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 43</h3>
+          <p>شرح الأمر 43 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 43 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 44</h3>
+          <p>شرح الأمر 44 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 44 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 45</h3>
+          <p>شرح الأمر 45 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 45 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 46</h3>
+          <p>شرح الأمر 46 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 46 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 47</h3>
+          <p>شرح الأمر 47 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 47 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 48</h3>
+          <p>شرح الأمر 48 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 48 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 49</h3>
+          <p>شرح الأمر 49 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 49 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>HTML أمر 50</h3>
+          <p>شرح الأمر 50 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود HTML رقم 50 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        </section>
+    <section id="css" class="code-section" style="display:none;">
+        <div class="card">
+          <h3>CSS أمر 1</h3>
+          <p>طريقة ربط ملف css بل html</p>
+          <textarea readonly>&lt;-- 
+            
+            <link rel="stylesheet" href="اسم الملف">
+
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 2</h3>
+          <p>كيفية الكتابة بل css</p>
+          <textarea readonly>&lt;--
+             <style>
+              
+            h2{
+          color: blue;
+          }
+              
+           </style>
+           هيك بغير لون  بشرط لازم تلادي لتاك بكود الي تحدده
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 3</h3>
+          <p>يستخدم لتميز عنصر او عدة عناصر في صفحتك</p>
+          <textarea readonly>&lt;-- 
+            
+            <p class="......."></p>
+            هذا يكتب في صفة css
+            في صفحة css يكتب هكذا
+            (#)
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 4</h3>
+          <p>box model
+            تضيف حواف للنص او تتحكم بحدود النص
+          </p>
+          <textarea readonly>&lt;--
+          
+          border:solid 10px red 
+
+          margin                        تحكم الخارجي
+          border      10px              حدود النص
+          width       160px             عرض النص  
+          height      50px              طول النص
+          padding     10px              مكان النص داخل الحدود
+             
+            
+              
+            
+            
+            
+            
+            
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 5</h3>
+          <p>margin 
+            
+          </p>
+          <textarea readonly>&lt;!-- كود CSS رقم 5 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 6</h3>
+          <p>شرح الأمر 6 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 6 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 7</h3>
+          <p>شرح الأمر 7 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 7 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 8</h3>
+          <p>شرح الأمر 8 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 8 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 9</h3>
+          <p>شرح الأمر 9 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 9 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 10</h3>
+          <p>شرح الأمر 10 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 10 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 11</h3>
+          <p>شرح الأمر 11 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 11 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 12</h3>
+          <p>شرح الأمر 12 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 12 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 13</h3>
+          <p>شرح الأمر 13 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 13 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 14</h3>
+          <p>شرح الأمر 14 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 14 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 15</h3>
+          <p>شرح الأمر 15 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 15 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 16</h3>
+          <p>شرح الأمر 16 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 16 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 17</h3>
+          <p>شرح الأمر 17 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 17 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 18</h3>
+          <p>شرح الأمر 18 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 18 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 19</h3>
+          <p>شرح الأمر 19 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 19 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 20</h3>
+          <p>شرح الأمر 20 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 20 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 21</h3>
+          <p>شرح الأمر 21 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 21 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 22</h3>
+          <p>شرح الأمر 22 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 22 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 23</h3>
+          <p>شرح الأمر 23 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 23 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 24</h3>
+          <p>شرح الأمر 24 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 24 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 25</h3>
+          <p>شرح الأمر 25 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 25 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 26</h3>
+          <p>شرح الأمر 26 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 26 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 27</h3>
+          <p>شرح الأمر 27 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 27 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 28</h3>
+          <p>شرح الأمر 28 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 28 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 29</h3>
+          <p>شرح الأمر 29 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 29 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 30</h3>
+          <p>شرح الأمر 30 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 30 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 31</h3>
+          <p>شرح الأمر 31 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 31 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 32</h3>
+          <p>شرح الأمر 32 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 32 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 33</h3>
+          <p>شرح الأمر 33 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 33 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 34</h3>
+          <p>شرح الأمر 34 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 34 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 35</h3>
+          <p>شرح الأمر 35 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 35 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 36</h3>
+          <p>شرح الأمر 36 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 36 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 37</h3>
+          <p>شرح الأمر 37 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 37 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 38</h3>
+          <p>شرح الأمر 38 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 38 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 39</h3>
+          <p>شرح الأمر 39 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 39 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 40</h3>
+          <p>شرح الأمر 40 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 40 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 41</h3>
+          <p>شرح الأمر 41 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 41 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 42</h3>
+          <p>شرح الأمر 42 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 42 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 43</h3>
+          <p>شرح الأمر 43 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 43 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 44</h3>
+          <p>شرح الأمر 44 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 44 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 45</h3>
+          <p>شرح الأمر 45 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 45 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 46</h3>
+          <p>شرح الأمر 46 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 46 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 47</h3>
+          <p>شرح الأمر 47 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 47 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 48</h3>
+          <p>شرح الأمر 48 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 48 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 49</h3>
+          <p>شرح الأمر 49 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 49 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>CSS أمر 50</h3>
+          <p>شرح الأمر 50 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود CSS رقم 50 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        </section>
+    <section id="js" class="code-section" style="display:none;">
+        <div class="card">
+          <h3>JavaScript أمر 1</h3>
+          <p>طريقة ربط ملف javascript بل html</p>
+          <textarea readonly>&lt;-- 
+            <script src="اسم الملف هنا"></script>
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 2</h3>
+          <p>لتلوين النص داخل الجافاسكريبت</p>
+          <textarea readonly>&lt;-- 
+ملاحضة هذا الكود ينكتب داخل ملف الجافا سكريبت 
+وانا في هذا الامر عم اطلب منه يلون لي النص الي داخل ملف html في امر اسمه <h1>
+  
+
+          document.querySelector("h1").style.color ='blue'
+
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 3</h3>
+          <p>لكتابت امر داخل جافا سكربت كنص</p>
+          <textarea readonly>&lt;-- 
+            document.write('<h1>مررحبا2</h1>')
+            --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 4</h3>
+          <p>شرح الأمر 4 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 4 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 5</h3>
+          <p>شرح الأمر 5 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 5 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 6</h3>
+          <p>شرح الأمر 6 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 6 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 7</h3>
+          <p>شرح الأمر 7 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 7 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 8</h3>
+          <p>شرح الأمر 8 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 8 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 9</h3>
+          <p>شرح الأمر 9 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 9 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 10</h3>
+          <p>شرح الأمر 10 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 10 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 11</h3>
+          <p>شرح الأمر 11 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 11 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 12</h3>
+          <p>شرح الأمر 12 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 12 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 13</h3>
+          <p>شرح الأمر 13 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 13 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 14</h3>
+          <p>شرح الأمر 14 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 14 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 15</h3>
+          <p>شرح الأمر 15 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 15 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 16</h3>
+          <p>شرح الأمر 16 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 16 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 17</h3>
+          <p>شرح الأمر 17 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 17 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 18</h3>
+          <p>شرح الأمر 18 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 18 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 19</h3>
+          <p>شرح الأمر 19 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 19 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 20</h3>
+          <p>شرح الأمر 20 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 20 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 21</h3>
+          <p>شرح الأمر 21 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 21 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 22</h3>
+          <p>شرح الأمر 22 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 22 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 23</h3>
+          <p>شرح الأمر 23 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 23 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 24</h3>
+          <p>شرح الأمر 24 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 24 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 25</h3>
+          <p>شرح الأمر 25 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 25 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 26</h3>
+          <p>شرح الأمر 26 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 26 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 27</h3>
+          <p>شرح الأمر 27 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 27 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 28</h3>
+          <p>شرح الأمر 28 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 28 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 29</h3>
+          <p>شرح الأمر 29 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 29 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 30</h3>
+          <p>شرح الأمر 30 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 30 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 31</h3>
+          <p>شرح الأمر 31 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 31 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 32</h3>
+          <p>شرح الأمر 32 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 32 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 33</h3>
+          <p>شرح الأمر 33 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 33 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 34</h3>
+          <p>شرح الأمر 34 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 34 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 35</h3>
+          <p>شرح الأمر 35 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 35 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 36</h3>
+          <p>شرح الأمر 36 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 36 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 37</h3>
+          <p>شرح الأمر 37 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 37 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 38</h3>
+          <p>شرح الأمر 38 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 38 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 39</h3>
+          <p>شرح الأمر 39 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 39 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 40</h3>
+          <p>شرح الأمر 40 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 40 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 41</h3>
+          <p>شرح الأمر 41 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 41 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 42</h3>
+          <p>شرح الأمر 42 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 42 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 43</h3>
+          <p>شرح الأمر 43 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 43 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 44</h3>
+          <p>شرح الأمر 44 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 44 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 45</h3>
+          <p>شرح الأمر 45 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 45 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 46</h3>
+          <p>شرح الأمر 46 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 46 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 47</h3>
+          <p>شرح الأمر 47 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 47 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 48</h3>
+          <p>شرح الأمر 48 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 48 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 49</h3>
+          <p>شرح الأمر 49 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 49 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        
+        <div class="card">
+          <h3>JavaScript أمر 50</h3>
+          <p>شرح الأمر 50 باللغة العربية.</p>
+          <textarea readonly>&lt;!-- كود JavaScript رقم 50 --&gt;</textarea>
+          <div class="btns">
+            <button onclick="copyCode(this)">نسخ</button>
+            <button onclick="runCode(this)">عرض النتيجة</button>
+          </div>
+          <iframe class="preview"></iframe>
+        </div>
+        </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

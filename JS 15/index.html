@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة التطبيقات التفاعلية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .app-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+            background: #e8f4fd;
+        }
+
+        .app-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .app-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .app-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .category-section {
+            margin: 30px 0;
+        }
+
+        .category-title {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .search-box {
+            margin: 20px 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .app-card.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .apps-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 مجموعة التطبيقات التفاعلية</h1>
+            <p>مجموعة متنوعة من التطبيقات المفيدة والمسلية</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث عن تطبيق...">
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">15</div>
+                <div class="stat-label">تطبيق</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">فئة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">متجاوب</div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">🛠️ أدوات مفيدة</div>
+            <div class="apps-grid">
+                <a href="1-timer.html" class="app-card">
+                    <span class="app-icon">⏰</span>
+                    <div class="app-title">عداد الوقت</div>
+                    <div class="app-description">عداد تنازلي مع إيقاف مؤقت واستئناف وتنبيه صوتي عند انتهاء الوقت</div>
+                </a>
+                <a href="2-calculator.html" class="app-card">
+                    <span class="app-icon">🧮</span>
+                    <div class="app-title">الآلة الحاسبة</div>
+                    <div class="app-description">عمليات حسابية أساسية مع واجهة جميلة ودعم لوحة المفاتيح</div>
+                </a>
+                <a href="4-weather-app.html" class="app-card">
+                    <span class="app-icon">🌤️</span>
+                    <div class="app-title">تطبيق الطقس</div>
+                    <div class="app-description">عرض معلومات الطقس الحالية والتوقعات لمدن مختلفة</div>
+                </a>
+                <a href="5-currency-converter.html" class="app-card">
+                    <span class="app-icon">💱</span>
+                    <div class="app-title">محول العملات</div>
+                    <div class="app-description">تحويل بين العملات المختلفة مع أسعار صرف محدثة</div>
+                </a>
+                <a href="8-note-taking-app.html" class="app-card">
+                    <span class="app-icon">📝</span>
+                    <div class="app-title">تطبيق تدوين الملاحظات</div>
+                    <div class="app-description">إضافة وتنظيم الملاحظات مع البحث والتصنيف</div>
+                </a>
+                <a href="10-color-converter.html" class="app-card">
+                    <span class="app-icon">🎨</span>
+                    <div class="app-title">محول الألوان</div>
+                    <div class="app-description">تحويل بين RGB و HEX و HSL مع معاينة اللون المباشرة</div>
+                </a>
+                <a href="11-word-counter.html" class="app-card">
+                    <span class="app-icon">📊</span>
+                    <div class="app-title">عداد الكلمات</div>
+                    <div class="app-description">عد الكلمات والحروف مع إحصائيات متقدمة وحفظ تلقائي</div>
+                </a>
+                <a href="13-random-color-generator.html" class="app-card">
+                    <span class="app-icon">🎨</span>
+                    <div class="app-title">مولد الألوان العشوائية</div>
+                    <div class="app-description">توليد ألوان عشوائية مع عرض رمز اللون ونسخ سريع</div>
+                </a>
+                <a href="14-temperature-converter.html" class="app-card">
+                    <span class="app-icon">🌡️</span>
+                    <div class="app-title">محول درجة الحرارة</div>
+                    <div class="app-description">تحويل بين Celsius و Fahrenheit و Kelvin مع نطاقات مرجعية</div>
+                </a>
+                <a href="15-pomodoro-timer.html" class="app-card">
+                    <span class="app-icon">🍅</span>
+                    <div class="app-title">مؤقت بومودورو</div>
+                    <div class="app-description">تقنية بومودورو لإدارة الوقت مع فترات العمل والراحة</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">🎮 ألعاب مسلية</div>
+            <div class="apps-grid">
+                <a href="3-quiz-app.html" class="app-card">
+                    <span class="app-icon">🧠</span>
+                    <div class="app-title">تطبيق الاختبار</div>
+                    <div class="app-description">اختبار تفاعلي مع أسئلة متعددة الخيارات وعداد النقاط</div>
+                </a>
+                <a href="6-memory-game.html" class="app-card">
+                    <span class="app-icon">🧠</span>
+                    <div class="app-title">لعبة الذاكرة</div>
+                    <div class="app-description">مطابقة البطاقات مع عداد النقاط والوقت ومستويات صعوبة</div>
+                </a>
+                <a href="9-tic-tac-toe.html" class="app-card">
+                    <span class="app-icon">⭕❌</span>
+                    <div class="app-title">لعبة X-O</div>
+                    <div class="app-description">لعبة كلاسيكية للاعبين مع كشف الفائز وإحصائيات</div>
+                </a>
+                <a href="12-snake-game.html" class="app-card">
+                    <span class="app-icon">🐍</span>
+                    <div class="app-title">لعبة الثعبان</div>
+                    <div class="app-description">لعبة ثعبان بسيطة مع التحكم بالأسهم وعداد النقاط</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-title">📋 أدوات إنتاجية</div>
+            <div class="apps-grid">
+                <a href="7-click-counter.html" class="app-card">
+                    <span class="app-icon">🔢</span>
+                    <div class="app-title">عداد النقرات</div>
+                    <div class="app-description">عداد بسيط للنقرات مع أزرار زيادة ونقصان وإحصائيات</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>✨ تم تطوير هذه المجموعة باستخدام HTML, CSS, و JavaScript</p>
+            <p>🎨 جميع التطبيقات متجاوبة وتعمل على جميع الأجهزة</p>
+            <p>📱 يمكن استخدامها مباشرة بدون تثبيت أي برامج إضافية</p>
+        </div>
+    </div>
+
+    <script>
+        // وظيفة البحث
+        function searchApps() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const appCards = document.querySelectorAll('.app-card');
+            
+            appCards.forEach(card => {
+                const title = card.querySelector('.app-title').textContent.toLowerCase();
+                const description = card.querySelector('.app-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // إضافة مستمع الحدث للبحث
+        document.getElementById('searchInput').addEventListener('input', searchApps);
+
+        // إضافة تأثيرات إضافية للبطاقات
+        document.querySelectorAll('.app-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // إضافة تأثير التحميل التدريجي
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.app-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // إضافة تأثيرات CSS للتحميل
+        document.querySelectorAll('.app-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+        });
+    </script>
+</body>
+</html> 

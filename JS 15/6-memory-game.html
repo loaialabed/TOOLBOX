@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الذاكرة</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .card {
+            aspect-ratio: 1;
+            background: #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .card.flipped {
+            transform: rotateY(180deg);
+            background: #28a745;
+        }
+        .card.matched {
+            background: #28a745;
+            transform: rotateY(180deg);
+        }
+        .card-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #667eea;
+            border-radius: 10px;
+        }
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #28a745;
+            border-radius: 10px;
+            transform: rotateY(180deg);
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card.flipped:hover {
+            transform: rotateY(180deg) scale(1.05);
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background: #667eea;
+            color: white;
+            margin: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .win-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .difficulty {
+            margin: 20px 0;
+        }
+        .difficulty button {
+            background: #6c757d;
+        }
+        .difficulty button.active {
+            background: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 لعبة الذاكرة</h1>
+        
+        <div class="stats">
+            <div class="stat">الوقت: <span id="time">00:00</span></div>
+            <div class="stat">النقاط: <span id="score">0</span></div>
+            <div class="stat">المحاولات: <span id="moves">0</span></div>
+        </div>
+
+        <div class="difficulty">
+            <button onclick="setDifficulty(4)" class="active">سهل (4×4)</button>
+            <button onclick="setDifficulty(6)">متوسط (6×6)</button>
+            <button onclick="setDifficulty(8)">صعب (8×8)</button>
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <button onclick="newGame()">لعبة جديدة</button>
+        <button onclick="resetStats()">إعادة تعيين الإحصائيات</button>
+
+        <div id="winMessage" class="win-message" style="display: none;"></div>
+    </div>
+
+    <script>
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let totalPairs = 0;
+        let moves = 0;
+        let score = 0;
+        let gameStarted = false;
+        let gameTimer = null;
+        let startTime = null;
+        let difficulty = 4;
+
+        const emojis = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔', '🐧', '🐦', '🐤', '🦆', '🦅', '🦉', '🦇', '🐺', '🐗', '🐴', '🦄', '🐝', '🐛', '🦋', '🐌', '🐞'];
+
+        function setDifficulty(size) {
+            difficulty = size;
+            document.querySelectorAll('.difficulty button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            newGame();
+        }
+
+        function createCard(emoji, index) {
+            return {
+                id: index,
+                emoji: emoji,
+                isFlipped: false,
+                isMatched: false
+            };
+        }
+
+        function initializeGame() {
+            const emojiCount = (difficulty * difficulty) / 2;
+            const selectedEmojis = emojis.slice(0, emojiCount);
+            const gameEmojis = [...selectedEmojis, ...selectedEmojis];
+            
+            // خلط البطاقات
+            for (let i = gameEmojis.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [gameEmojis[i], gameEmojis[j]] = [gameEmojis[j], gameEmojis[i]];
+            }
+
+            cards = gameEmojis.map((emoji, index) => createCard(emoji, index));
+            totalPairs = emojiCount;
+            matchedPairs = 0;
+            moves = 0;
+            score = 0;
+            flippedCards = [];
+            gameStarted = false;
+            
+            if (gameTimer) {
+                clearInterval(gameTimer);
+                gameTimer = null;
+            }
+            
+            updateDisplay();
+            renderBoard();
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            board.style.gridTemplateColumns = `repeat(${difficulty}, 1fr)`;
+            
+            cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = `card ${card.isFlipped ? 'flipped' : ''} ${card.isMatched ? 'matched' : ''}`;
+                cardElement.onclick = () => flipCard(card.id);
+                
+                cardElement.innerHTML = `
+                    <div class="card-front">❓</div>
+                    <div class="card-back">${card.emoji}</div>
+                `;
+                
+                board.appendChild(cardElement);
+            });
+        }
+
+        function flipCard(cardId) {
+            const card = cards.find(c => c.id === cardId);
+            
+            if (!card || card.isFlipped || card.isMatched || flippedCards.length >= 2) {
+                return;
+            }
+
+            if (!gameStarted) {
+                startGame();
+            }
+
+            card.isFlipped = true;
+            flippedCards.push(card);
+            renderBoard();
+
+            if (flippedCards.length === 2) {
+                moves++;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.emoji === card2.emoji) {
+                // تطابق
+                card1.isMatched = true;
+                card2.isMatched = true;
+                matchedPairs++;
+                score += 10;
+                
+                if (matchedPairs === totalPairs) {
+                    endGame();
+                }
+            } else {
+                // عدم تطابق
+                setTimeout(() => {
+                    card1.isFlipped = false;
+                    card2.isFlipped = false;
+                    renderBoard();
+                }, 1000);
+            }
+            
+            flippedCards = [];
+            updateDisplay();
+        }
+
+        function startGame() {
+            gameStarted = true;
+            startTime = Date.now();
+            gameTimer = setInterval(updateTime, 1000);
+        }
+
+        function endGame() {
+            clearInterval(gameTimer);
+            const timeElapsed = Math.floor((Date.now() - startTime) / 1000);
+            const timeBonus = Math.max(0, 300 - timeElapsed) * 2; // مكافأة الوقت
+            score += timeBonus;
+            
+            document.getElementById('winMessage').innerHTML = `
+                🎉 مبروك! لقد أكملت اللعبة!<br>
+                النقاط: ${score}<br>
+                الوقت: ${formatTime(timeElapsed)}<br>
+                المحاولات: ${moves}
+            `;
+            document.getElementById('winMessage').style.display = 'block';
+            
+            updateDisplay();
+            saveBestScore(score);
+        }
+
+        function updateTime() {
+            if (startTime) {
+                const timeElapsed = Math.floor((Date.now() - startTime) / 1000);
+                document.getElementById('time').textContent = formatTime(timeElapsed);
+            }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('moves').textContent = moves;
+        }
+
+        function newGame() {
+            document.getElementById('winMessage').style.display = 'none';
+            initializeGame();
+        }
+
+        function resetStats() {
+            if (confirm('هل تريد إعادة تعيين جميع الإحصائيات؟')) {
+                localStorage.removeItem('bestScore');
+                newGame();
+            }
+        }
+
+        function saveBestScore(newScore) {
+            const bestScore = localStorage.getItem('bestScore') || 0;
+            if (newScore > parseInt(bestScore)) {
+                localStorage.setItem('bestScore', newScore);
+            }
+        }
+
+        // بدء اللعبة عند تحميل الصفحة
+        initializeGame();
+    </script>
+</body>
+</html> 

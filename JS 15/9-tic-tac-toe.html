@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة X-O</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .status {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 30px auto;
+            max-width: 300px;
+        }
+        .cell {
+            aspect-ratio: 1;
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .cell:hover {
+            background: #e9ecef;
+            transform: scale(1.05);
+        }
+        .cell.x {
+            color: #dc3545;
+        }
+        .cell.o {
+            color: #28a745;
+        }
+        .cell.winning {
+            background: #d4edda;
+            border-color: #28a745;
+            animation: winner 0.5s ease-in-out;
+        }
+        @keyframes winner {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .x-score { color: #dc3545; }
+        .o-score { color: #28a745; }
+        .draw-score { color: #6c757d; }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background: #667eea;
+            color: white;
+            margin: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .reset-stats {
+            background: #6c757d;
+        }
+        .game-over {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⭕❌ لعبة X-O</h1>
+        
+        <div class="status" id="status">دور اللاعب X</div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="x-score">X: <span id="xScore">0</span></div>
+            </div>
+            <div class="stat">
+                <div class="o-score">O: <span id="oScore">0</span></div>
+            </div>
+            <div class="stat">
+                <div class="draw-score">تعادل: <span id="drawScore">0</span></div>
+            </div>
+        </div>
+
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <button onclick="resetGame()">لعبة جديدة</button>
+        <button class="reset-stats" onclick="resetStats()">إعادة تعيين الإحصائيات</button>
+    </div>
+
+    <script>
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        let xScore = 0;
+        let oScore = 0;
+        let drawScore = 0;
+
+        const winningCombinations = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // أفقي
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // عمودي
+            [0, 4, 8], [2, 4, 6] // قطري
+        ];
+
+        function makeMove(index) {
+            if (board[index] === '' && gameActive) {
+                board[index] = currentPlayer;
+                updateCell(index);
+                
+                if (checkWinner()) {
+                    endGame('winner');
+                } else if (checkDraw()) {
+                    endGame('draw');
+                } else {
+                    switchPlayer();
+                }
+            }
+        }
+
+        function updateCell(index) {
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            cell.textContent = board[index];
+            cell.classList.add(board[index].toLowerCase());
+        }
+
+        function switchPlayer() {
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('status').textContent = `دور اللاعب ${currentPlayer}`;
+        }
+
+        function checkWinner() {
+            for (let combination of winningCombinations) {
+                const [a, b, c] = combination;
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    highlightWinningCells(combination);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function highlightWinningCells(combination) {
+            combination.forEach(index => {
+                const cell = document.querySelector(`[data-index="${index}"]`);
+                cell.classList.add('winning');
+            });
+        }
+
+        function checkDraw() {
+            return board.every(cell => cell !== '');
+        }
+
+        function endGame(result) {
+            gameActive = false;
+            document.getElementById('board').classList.add('game-over');
+            
+            if (result === 'winner') {
+                document.getElementById('status').textContent = `الفائز هو اللاعب ${currentPlayer}! 🎉`;
+                if (currentPlayer === 'X') {
+                    xScore++;
+                } else {
+                    oScore++;
+                }
+            } else {
+                document.getElementById('status').textContent = 'تعادل! 🤝';
+                drawScore++;
+            }
+            
+            updateStats();
+        }
+
+        function resetGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            
+            // مسح جميع الخلايا
+            document.querySelectorAll('.cell').forEach(cell => {
+                cell.textContent = '';
+                cell.className = 'cell';
+            });
+            
+            document.getElementById('status').textContent = 'دور اللاعب X';
+            document.getElementById('board').classList.remove('game-over');
+        }
+
+        function resetStats() {
+            if (confirm('هل تريد إعادة تعيين جميع الإحصائيات؟')) {
+                xScore = 0;
+                oScore = 0;
+                drawScore = 0;
+                updateStats();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('xScore').textContent = xScore;
+            document.getElementById('oScore').textContent = oScore;
+            document.getElementById('drawScore').textContent = drawScore;
+        }
+
+        // إضافة مستمعي الأحداث للخلايا
+        document.querySelectorAll('.cell').forEach(cell => {
+            cell.addEventListener('click', () => {
+                const index = parseInt(cell.dataset.index);
+                makeMove(index);
+            });
+        });
+
+        // دعم لوحة المفاتيح
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+            if (key >= '1' && key <= '9') {
+                const index = parseInt(key) - 1;
+                makeMove(index);
+            } else if (key === 'r' || key === 'R') {
+                resetGame();
+            }
+        });
+
+        // تحميل الإحصائيات المحفوظة
+        function loadStats() {
+            const savedStats = localStorage.getItem('tictactoeStats');
+            if (savedStats) {
+                const stats = JSON.parse(savedStats);
+                xScore = stats.xScore || 0;
+                oScore = stats.oScore || 0;
+                drawScore = stats.drawScore || 0;
+                updateStats();
+            }
+        }
+
+        // حفظ الإحصائيات
+        function saveStats() {
+            const stats = {
+                xScore: xScore,
+                oScore: oScore,
+                drawScore: drawScore
+            };
+            localStorage.setItem('tictactoeStats', JSON.stringify(stats));
+        }
+
+        // حفظ الإحصائيات عند إغلاق الصفحة
+        window.addEventListener('beforeunload', saveStats);
+
+        // تحميل الإحصائيات عند فتح الصفحة
+        loadStats();
+    </script>
+</body>
+</html> 

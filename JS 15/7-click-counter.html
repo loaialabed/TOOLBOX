@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عداد النقرات</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .counter-display {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+        .increment {
+            background: #28a745;
+            color: white;
+        }
+        .decrement {
+            background: #dc3545;
+            color: white;
+        }
+        .reset {
+            background: #6c757d;
+            color: white;
+        }
+        .custom {
+            background: #ffc107;
+            color: #212529;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        button:active {
+            transform: translateY(-1px);
+        }
+        .custom-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 100px;
+            text-align: center;
+            font-size: 16px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .stats {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .animation {
+            animation: pulse 0.3s ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .negative {
+            color: #dc3545;
+        }
+        .positive {
+            color: #28a745;
+        }
+        .zero {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 عداد النقرات</h1>
+        
+        <div class="counter-display" id="counter">0</div>
+        
+        <div class="controls">
+            <button class="decrement" onclick="decrement()">-</button>
+            <button class="increment" onclick="increment()">+</button>
+        </div>
+
+        <div class="custom-input">
+            <input type="number" id="customValue" placeholder="قيمة مخصصة" value="1">
+            <button class="custom" onclick="addCustom()">إضافة</button>
+        </div>
+
+        <div class="controls">
+            <button class="reset" onclick="reset()">إعادة تعيين</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span>أقصى قيمة:</span>
+                <span id="maxValue">0</span>
+            </div>
+            <div class="stat-item">
+                <span>أدنى قيمة:</span>
+                <span id="minValue">0</span>
+            </div>
+            <div class="stat-item">
+                <span>عدد النقرات:</span>
+                <span id="clickCount">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        let maxValue = 0;
+        let minValue = 0;
+        let clickCount = 0;
+
+        function updateDisplay() {
+            const counterElement = document.getElementById('counter');
+            counterElement.textContent = count;
+            
+            // إضافة تأثير بصري
+            counterElement.classList.add('animation');
+            setTimeout(() => {
+                counterElement.classList.remove('animation');
+            }, 300);
+
+            // تغيير اللون حسب القيمة
+            counterElement.className = 'counter-display animation';
+            if (count > 0) {
+                counterElement.classList.add('positive');
+            } else if (count < 0) {
+                counterElement.classList.add('negative');
+            } else {
+                counterElement.classList.add('zero');
+            }
+
+            // تحديث الإحصائيات
+            if (count > maxValue) maxValue = count;
+            if (count < minValue) minValue = count;
+            
+            document.getElementById('maxValue').textContent = maxValue;
+            document.getElementById('minValue').textContent = minValue;
+            document.getElementById('clickCount').textContent = clickCount;
+        }
+
+        function increment() {
+            count++;
+            clickCount++;
+            updateDisplay();
+        }
+
+        function decrement() {
+            count--;
+            clickCount++;
+            updateDisplay();
+        }
+
+        function addCustom() {
+            const customValue = parseInt(document.getElementById('customValue').value) || 0;
+            count += customValue;
+            clickCount++;
+            updateDisplay();
+        }
+
+        function reset() {
+            if (confirm('هل تريد إعادة تعيين العداد؟')) {
+                count = 0;
+                maxValue = 0;
+                minValue = 0;
+                clickCount = 0;
+                updateDisplay();
+            }
+        }
+
+        // دعم لوحة المفاتيح
+        document.addEventListener('keydown', (event) => {
+            switch(event.key) {
+                case '+':
+                case '=':
+                    increment();
+                    break;
+                case '-':
+                    decrement();
+                    break;
+                case 'r':
+                case 'R':
+                    reset();
+                    break;
+                case 'Enter':
+                    addCustom();
+                    break;
+            }
+        });
+
+        // تحميل البيانات المحفوظة
+        function loadData() {
+            const savedData = localStorage.getItem('clickCounterData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                count = data.count || 0;
+                maxValue = data.maxValue || 0;
+                minValue = data.minValue || 0;
+                clickCount = data.clickCount || 0;
+                updateDisplay();
+            }
+        }
+
+        // حفظ البيانات
+        function saveData() {
+            const data = {
+                count: count,
+                maxValue: maxValue,
+                minValue: minValue,
+                clickCount: clickCount
+            };
+            localStorage.setItem('clickCounterData', JSON.stringify(data));
+        }
+
+        // حفظ البيانات عند إغلاق الصفحة
+        window.addEventListener('beforeunload', saveData);
+
+        // تحميل البيانات عند فتح الصفحة
+        loadData();
+    </script>
+</body>
+</html> 
